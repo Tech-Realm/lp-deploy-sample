@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI(title="LogicPacks Deploy sample")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 STARTED = time.time()
-VERSION = "v2"
+VERSION = "v3-ci"
 
 
 @app.get("/")
