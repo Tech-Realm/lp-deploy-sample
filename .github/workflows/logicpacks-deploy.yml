@@ -18,7 +18,7 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: pip install "logicpacks @ https://github.com/Tech-Realm/lp-deploy-sample/releases/download/ci-test-wheel/logicpacks-1.0.21-py3-none-any.whl"
+      - run: pip install "logicpacks>=1.0.22"
       - run: logicpacks deploy --app lp-deploy-sample --branch "${{ github.ref_name }}"
         env:
           LPD_TOKEN: ${{ secrets.LOGICPACKS_DEPLOY_TOKEN }}
@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install "logicpacks @ https://github.com/Tech-Realm/lp-deploy-sample/releases/download/ci-test-wheel/logicpacks-1.0.21-py3-none-any.whl"
+      - run: pip install "logicpacks>=1.0.22"
       - run: logicpacks deploy delete --app lp-deploy-sample --branch "${{ github.event.ref }}" --yes || true
         env:
           LPD_TOKEN: ${{ secrets.LOGICPACKS_DEPLOY_TOKEN }}
