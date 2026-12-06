@@ -16,7 +16,7 @@ def root():
 
 
 @app.get("/api/hello")
-def hello(name: str = "Lahore"):
+def hello(name: str = "world"):
     return {"message": "Salaam, %s!" % name, "version": VERSION, "greeting_from_env": os.environ.get("GREETING", "(unset)"),
             "uptime_s": round(time.time() - STARTED, 1)}
 
